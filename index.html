@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100b0a">
+  <meta name="description" content="Seta di Mezzanotte — nadčasová elegance. Objevte kolekci.">
+  <title>Seta di Mezzanotte — Nadčasová elegance</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink:#100b0a; --panel:#191211; --cream:#f3eee8; --muted:#b9aaa0; --gold:#c7a77b; --line:rgba(222,198,168,.22); }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--ink); color:var(--cream); font-family:'Montserrat',Arial,sans-serif; font-weight:300; }
+    a { color:inherit; text-decoration:none; }
+    button { font:inherit; }
+    .topbar { position:sticky; top:0; z-index:20; min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:24px; padding:12px clamp(18px,5vw,72px); background:rgba(16,11,10,.94); border-bottom:1px solid var(--line); backdrop-filter:blur(14px); }
+    .wordmark { font-family:'Cormorant Garamond',serif; font-size:clamp(23px,3vw,31px); letter-spacing:.045em; white-space:nowrap; }
+    .wordmark span { display:block; margin-top:-7px; font-size:12px; letter-spacing:.35em; text-align:center; color:var(--gold); text-transform:uppercase; }
+    nav { display:flex; align-items:center; justify-content:center; gap:clamp(14px,3vw,38px); }
+    nav a { font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:#e7ddd4; transition:color .2s; }
+    nav a:hover { color:var(--gold); }
+    .cart-button { display:flex; align-items:center; gap:9px; border:1px solid var(--gold); padding:11px 15px; color:var(--cream); background:transparent; cursor:pointer; font-size:10px; letter-spacing:.16em; text-transform:uppercase; white-space:nowrap; }
+
+    .header-logo { order:0; flex:0 0 auto; width:54px; height:54px; object-fit:contain; margin:0 4px 0 0; filter:drop-shadow(0 0 8px rgba(220,190,155,.25)); }
+    .campaign-gallery { max-width:1120px; margin:58px auto 0; display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+    .campaign-gallery figure { margin:0; position:relative; overflow:hidden; background:#17100f; border:1px solid rgba(222,198,168,.2); }
+    .campaign-gallery img { display:block; width:100%; height:auto; aspect-ratio:3/4; object-fit:cover; }
+    .campaign-gallery figcaption { padding:16px 12px; text-align:center; color:var(--gold); font-family:'Cormorant Garamond',serif; font-size:23px; letter-spacing:.04em; }
+
+    .cart-count { display:grid; place-items:center; width:19px; height:19px; border-radius:50%; background:var(--gold); color:#17100d; font-size:11px; font-weight:500; letter-spacing:0; }
+    .menu-toggle { display:none; border:1px solid var(--line); color:var(--cream); background:transparent; padding:9px 12px; cursor:pointer; }
+    .hero { min-height:min(760px,88svh); position:relative; display:grid; place-items:center; overflow:hidden; isolation:isolate; text-align:center; }
+    .hero video { position:absolute; z-index:-3; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; filter:brightness(.48) saturate(.78); }
+    .hero-shade { position:absolute; z-index:-2; inset:0; background:linear-gradient(180deg,rgba(8,5,4,.34),rgba(8,5,4,.10) 45%,#100b0a 100%); }
+    .hero-content { padding:55px 20px 82px; display:flex; flex-direction:column; align-items:center; }
+    .hero-logo { width:min(64vw,390px); max-height:52vh; object-fit:contain; filter:drop-shadow(0 8px 30px #000); }
+    .eyebrow { color:var(--gold); font-size:10px; letter-spacing:.34em; text-transform:uppercase; margin:24px 0 12px; }
+    .hero h1 { margin:0; font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(32px,5vw,55px); letter-spacing:.04em; }
+    .hero p { max-width:540px; color:#e0d5cc; font-size:12px; line-height:1.9; letter-spacing:.07em; }
+    .outline-link { margin-top:22px; display:inline-block; padding:14px 25px; border:1px solid var(--gold); color:var(--cream); font-size:10px; letter-spacing:.22em; text-transform:uppercase; transition:.2s; }
+    .outline-link:hover { background:var(--gold); color:#17100d; }
+    section { scroll-margin-top:82px; }
+    .section { padding:90px clamp(20px,7vw,100px); }
+    .section-heading { text-align:center; margin:0 auto 42px; }
+    .section-heading .eyebrow { margin-top:0; }
+    .section-heading h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(38px,5vw,54px); font-weight:400; margin:8px 0; }
+    .section-heading p { color:var(--muted); font-size:12px; line-height:1.8; }
+    .collection { background:linear-gradient(180deg,#100b0a,#17100e 50%,#100b0a); }
+    .products { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:22px; max-width:1320px; margin:auto; }
+    .product { background:#17100f; border:1px solid rgba(222,198,168,.14); min-width:0; }
+    .product-art { min-height:285px; display:grid; place-items:center; position:relative; overflow:hidden; background:radial-gradient(ellipse at 50% 35%,rgba(190,157,126,.23),transparent 54%),linear-gradient(145deg,#31211c,#100b0a 70%); }
+    .product-art:before { content:""; position:absolute; width:58%; height:78%; border:1px solid rgba(226,202,171,.32); border-radius:48% 48% 12% 12%; transform:rotate(-5deg); box-shadow:0 0 55px rgba(0,0,0,.4),inset 0 0 40px rgba(220,190,155,.08); }
+    .product-art:after { content:"SETa"; position:absolute; color:rgba(243,238,232,.55); font-family:'Cormorant Garamond',serif; font-size:32px; letter-spacing:.16em; text-shadow:0 2px 15px #000; }
+    .product-art.art-2 { background:radial-gradient(ellipse at 50% 35%,rgba(145,28,37,.28),transparent 56%),linear-gradient(145deg,#271416,#100b0a 70%); }
+    .product-art.art-3 { background:radial-gradient(ellipse at 50% 35%,rgba(214,197,173,.22),transparent 56%),linear-gradient(145deg,#342b27,#100b0a 70%); }
+    .product-art.art-4 { background:radial-gradient(ellipse at 50% 35%,rgba(91,104,96,.25),transparent 56%),linear-gradient(145deg,#202a25,#100b0a 70%); }
+    .product-copy { padding:20px 18px 22px; text-align:center; }
+    .product-type { color:var(--gold); font-size:9px; letter-spacing:.22em; text-transform:uppercase; }
+    .product h3 { margin:8px 0 6px; font-family:'Cormorant Garamond',serif; font-size:25px; font-weight:500; }
+    .product p { min-height:36px; margin:0 0 15px; color:var(--muted); font-size:11px; line-height:1.7; }
+    .price { color:#eee2d5; font-family:'Cormorant Garamond',serif; font-size:20px; margin-bottom:14px; }
+    .add-button { width:100%; border:1px solid var(--gold); padding:12px 10px; color:var(--cream); background:transparent; font-size:9px; letter-spacing:.17em; text-transform:uppercase; cursor:pointer; transition:.2s; }
+    .add-button:hover { color:#17100d; background:var(--gold); }
+    .note { max-width:760px; margin:28px auto 0; text-align:center; color:#a99a90; font-size:10px; line-height:1.8; }
+    .about { display:block; background:#0d0908; }
+    .about-copy { max-width:760px; margin:0 auto; text-align:center; }
+    .about-copy h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(38px,5vw,54px); font-weight:400; margin:8px 0 18px; }
+    .about-copy p { color:var(--muted); font-size:12px; line-height:2; max-width:520px; }
+    .contact { text-align:center; background:#17100e; }
+    .contact p { color:var(--muted); font-size:12px; line-height:1.8; }
+    footer { border-top:1px solid var(--line); padding:26px 20px; text-align:center; color:#95867d; font-size:9px; letter-spacing:.14em; }
+    .drawer-backdrop { position:fixed; z-index:39; inset:0; background:rgba(0,0,0,.64); opacity:0; pointer-events:none; transition:opacity .25s; }
+    .cart-drawer { position:fixed; z-index:40; top:0; right:0; width:min(440px,100%); height:100%; padding:26px; background:#17100f; border-left:1px solid var(--line); transform:translateX(102%); transition:transform .28s ease; display:flex; flex-direction:column; }
+    body.cart-open .drawer-backdrop { opacity:1; pointer-events:auto; }
+    body.cart-open .cart-drawer { transform:translateX(0); }
+    .drawer-head { display:flex; align-items:center; justify-content:space-between; padding-bottom:18px; border-bottom:1px solid var(--line); }
+    .drawer-head h2 { margin:0; font-family:'Cormorant Garamond',serif; font-size:32px; font-weight:400; }
+    .close-cart { border:0; color:var(--cream); background:transparent; font-size:25px; cursor:pointer; }
+    .cart-items { flex:1; overflow:auto; padding:12px 0; }
+    .empty { color:var(--muted); text-align:center; padding:45px 10px; font-size:12px; line-height:1.8; }
+    .cart-row { display:grid; grid-template-columns:1fr auto; gap:10px; padding:16px 0; border-bottom:1px solid var(--line); }
+    .cart-row strong { display:block; font-family:'Cormorant Garamond',serif; font-size:21px; font-weight:500; }
+    .cart-row small { display:block; color:var(--muted); margin-top:4px; font-size:10px; }
+    .cart-controls { display:flex; align-items:center; gap:9px; margin-top:10px; }
+    .cart-controls button { border:1px solid var(--line); background:transparent; color:var(--cream); width:25px; height:25px; cursor:pointer; }
+    .remove { color:var(--gold)!important; border:0!important; width:auto!important; font-size:10px; text-decoration:underline; }
+    .drawer-foot { border-top:1px solid var(--line); padding-top:18px; }
+    .total-line { display:flex; justify-content:space-between; gap:10px; font-family:'Cormorant Garamond',serif; font-size:22px; }
+    .checkout-note { color:var(--muted); font-size:10px; line-height:1.7; margin:12px 0 0; }
+    .checkout-button { margin-top:16px; width:100%; border:1px solid var(--gold); padding:14px; background:var(--gold); color:#17100d; font-size:10px; letter-spacing:.18em; text-transform:uppercase; cursor:not-allowed; opacity:.72; }
+    @media (max-width:900px) { .products { grid-template-columns:repeat(2,minmax(0,1fr)); } .about { grid-template-columns:1fr; text-align:center; } .about-copy p { margin-left:auto; margin-right:auto; } }
+    @media (max-width:650px) {
+      .topbar { min-height:66px; gap:10px; padding:10px 14px; }
+      .wordmark { font-size:22px; } .wordmark span { font-size:9px; } .header-logo { width:42px; height:42px; }
+      .menu-toggle { display:block; order:3; }
+      nav { display:none; position:absolute; top:100%; left:0; right:0; padding:20px; background:#100b0a; border-bottom:1px solid var(--line); flex-direction:column; gap:20px; }
+      nav.open { display:flex; }
+      nav a { font-size:11px; }
+      .cart-button { margin-left:auto; padding:9px 10px; font-size:9px; }
+      .hero { min-height:78svh; }
+      .hero-logo { width:min(78vw,330px); }
+      .section { padding:68px 17px; }
+      .products { gap:12px; } .campaign-gallery { gap:12px; margin-top:38px; }
+      .product-art { min-height:205px; }
+      .product-copy { padding:15px 11px 16px; }
+      .product h3 { font-size:22px; }
+      .product p { font-size:10px; }
+    }
+    @media (max-width:380px) { .wordmark { font-size:18px; } .header-logo { width:34px; height:34px; } .cart-button { gap:5px; } .products { grid-template-columns:1fr; } .product-art { min-height:260px; } }
+  .product-art.product-photo::before, .product-art.product-photo::after { content:none; }
+.product-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; }
+
+.product-art { cursor:pointer; }
+.detail-button { width:100%; margin:0 0 9px; padding:11px; background:transparent; color:var(--gold); border:1px solid var(--line); cursor:pointer; font-size:10px; letter-spacing:.12em; text-transform:uppercase; }
+.detail-button:hover { border-color:var(--gold); }
+.product-detail { grid-column:1/-1; border:1px solid var(--line); background:var(--panel); padding:clamp(18px,4vw,40px); scroll-margin-top:100px; }
+.product-detail[hidden] { display:none; }
+.detail-layout { display:grid; grid-template-columns:1fr 1fr; gap:30px; }
+.detail-gallery img { width:100%; max-height:620px; object-fit:contain; background:var(--ink); }
+.detail-thumbs { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.detail-thumbs button { background:transparent; border:1px solid var(--line); padding:3px; cursor:pointer; }
+.detail-thumbs img { width:72px; height:85px; object-fit:cover; display:block; }
+.detail-info h3 { font:400 38px 'Cormorant Garamond',serif; margin:12px 0; }
+.detail-info p,.detail-info dl { color:var(--muted); font-size:13px; line-height:1.8; }
+.detail-info dt { color:var(--gold); margin-top:10px; } .detail-info dd { margin:0; }
+.detail-close { float:right; width:auto; }
+@media(max-width:700px){ .detail-layout { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <img class="header-logo" src="assets/logo.png" alt="Logo Seta di Mezzanotte">
+    <a class="wordmark" href="#home" aria-label="Seta di Mezzanotte – úvod">Seta di Mezzanotte<span>Nadčasová elegance</span></a>
+    <nav id="mainNav" aria-label="Hlavní navigace">
+      <a href="#home">Domů</a><a href="#collezione">Kolekce</a><a href="#about">O značce</a><a href="#contatti">Kontakt</a>
+    </nav>
+    <button class="cart-button" id="openCart" aria-label="Otevřít košík">Košík <span class="cart-count" id="cartCount">0</span></button>
+    <button class="menu-toggle" id="menuToggle" aria-label="Otevřít menu" aria-expanded="false">Menu</button>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-label="Seta di Mezzanotte">
+      <video autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="assets/intro-video.mp4" type="video/mp4"></video>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="eyebrow">Krása ukrytá v detailech</div>
+        <h1>Nadčasová elegance</h1>
+        <p>Kolekce vytvořená pro vaše výjimečné chvíle, s jemností a půvabem hedvábí.</p>
+        <a class="outline-link" href="#collezione">Objevte kolekci</a>
+      </div>
+    </section>
+
+    <section class="section collection" id="collezione">
+      <div class="section-heading">
+        <div class="eyebrow">Seta di Mezzanotte</div>
+        <h2>Kolekce</h2>
+        <p>Rafinované střihy, hebkost a ženskost.</p>
+      </div>
+      <div class="products">
+        <article class="product">
+          <div class="product-art art-1 product-photo"><img src="assets/kolekce-red.jpg" alt="Červená kolekce"></div>
+          <div class="product-copy"><div class="product-type">Nadčasové kousky</div><h3>Hedvábné halenky</h3><p>Elegantní silueta pro každou příležitost.</p><div class="price">Cena bude doplněna</div><button type="button" class="detail-button" aria-expanded="false">Detail produktu</button><button class="add-button" data-product="Hedvábné halenky">Přidat do košíku</button></div>
+        </article>
+        <article class="product">
+          <div class="product-art art-2" role="img" aria-label="Ukázkový obrázek noční košilky"></div>
+          <div class="product-copy"><div class="product-type">Noční kolekce</div><h3>Noční košilky</h3><p>Jemnost a pohodlí pro chvíle odpočinku.</p><div class="price">Cena bude doplněna</div><button type="button" class="detail-button" aria-expanded="false">Detail produktu</button><button class="add-button" data-product="Noční košilky">Přidat do košíku</button></div>
+        </article>
+        <article class="product">
+          <div class="product-art art-3 product-photo"><img src="assets/kolekce-black.jpg" alt="Černá kolekce"></div>
+          <div class="product-copy"><div class="product-type">Domácí pohodlí</div><h3>Hedvábné župany</h3><p>Příjemné pohodlí v sofistikovaném a nadčasovém stylu.</p><div class="price">Cena bude doplněna</div><button type="button" class="detail-button" aria-expanded="false">Detail produktu</button><button class="add-button" data-product="Hedvábné župany">Přidat do košíku</button></div>
+        </article>
+        <article class="product">
+          <div class="product-art art-4" role="img" aria-label="Ukázkový obrázek hedvábného pyžama"></div>
+          <div class="product-copy"><div class="product-type">Odpočinek</div><h3>Hedvábná pyžama</h3><p>Dopřejte si pohodlí a styl.</p><div class="price">Cena bude doplněna</div><button type="button" class="detail-button" aria-expanded="false">Detail produktu</button><button class="add-button" data-product="Hedvábná pyžama">Přidat do košíku</button></div>
+        </article>
+      </div>
+      <p class="note">Fotografie, modely, varianty a ceny jsou zatím pouze ukázkové. Před spuštěním prodeje je nahradíme skutečnými produkty.</p>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="about-copy"><div class="eyebrow">O značce</div><h2>Luxus se skrývá v detailech.</h2><p>Seta di Mezzanotte vznikla z lásky k decentní eleganci, čistým liniím a kráse materiálů. Každý detail vypráví příběh vytříbené a přirozené ženskosti.</p></div>
+    </section>
+
+    <section class="section contact" id="contatti">
+      <div class="eyebrow">Jsme tu pro vás</div><h2 style="font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:400;margin:8px 0">Kontakt</h2>
+      <p>Máte-li dotazy ke kolekci nebo novinkám, kontaktujte nás.</p>
+      <p style="color:var(--gold)">Kontaktní údaje doplníme před zveřejněním.</p>
+    </section>
+  </main>
+
+  <div class="drawer-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Carrello" aria-hidden="true">
+    <div class="drawer-head"><h2>Váš nákupní košík</h2><button class="close-cart" id="closeCart" aria-label="Zavřít košík">×</button></div>
+    <div class="cart-items" id="cartItems"><div class="empty">Váš nákupní košík è vuoto.</div></div>
+    <div class="drawer-foot">
+      <div class="total-line"><span>Celkem</span><strong id="cartTotal">Bude doplněno</strong></div>
+      <p class="checkout-note">Katalog se připravuje. Ceny, dopravu a platby aktivujeme po vložení skutečných produktů a napojení platební brány.</p>
+      <button class="checkout-button" type="button" disabled>Platby připravujeme</button>
+    </div>
+  </aside>
+
+  <footer>© <span id="year"></span> Seta di Mezzanotte · Nadčasová elegance</footer>
+
+  <script>
+    const cart = new Map();
+    const body = document.body;
+    const drawer = document.getElementById('cartDrawer');
+    const cartItems = document.getElementById('cartItems');
+    const cartCount = document.getElementById('cartCount');
+    const total = document.getElementById('cartTotal');
+    function openCart(){ body.classList.add('cart-open'); drawer.setAttribute('aria-hidden','false'); }
+    function closeCart(){ body.classList.remove('cart-open'); drawer.setAttribute('aria-hidden','true'); }
+    function renderCart(){
+      let count = 0;
+      cart.forEach(item => count += item.qty);
+      cartCount.textContent = count;
+      if (!cart.size) { cartItems.innerHTML = '<div class="empty">Váš nákupní košík è vuoto.<br>Objevte kolekci e aggiungi i tuoi preferiti.</div>'; total.textContent = 'Bude doplněno'; return; }
+      cartItems.innerHTML = '';
+      cart.forEach((item, name) => {
+        const row = document.createElement('div'); row.className = 'cart-row';
+        const info = document.createElement('div');
+        const title = document.createElement('strong'); title.textContent = name;
+        const sub = document.createElement('small'); sub.textContent = 'Cena bude doplněna';
+        info.append(title, sub);
+        const controls = document.createElement('div'); controls.className = 'cart-controls';
+        const minus = document.createElement('button'); minus.textContent = '−'; minus.setAttribute('aria-label','Snížit množství'); minus.onclick = () => changeQty(name,-1);
+        const qty = document.createElement('span'); qty.textContent = item.qty;
+        const plus = document.createElement('button'); plus.textContent = '+'; plus.setAttribute('aria-label','Zvýšit množství'); plus.onclick = () => changeQty(name,1);
+        const remove = document.createElement('button'); remove.textContent = 'Odebrat'; remove.className = 'remove'; remove.onclick = () => { cart.delete(name); renderCart(); };
+        controls.append(minus, qty, plus, remove); row.append(info, controls); cartItems.append(row);
+      });
+      total.textContent = 'Bude doplněno';
+    }
+    function changeQty(name, delta){ const item = cart.get(name); if (!item) return; item.qty += delta; if (item.qty <= 0) cart.delete(name); renderCart(); }
+    document.querySelectorAll('.add-button').forEach(button => button.addEventListener('click', () => {
+      const name = button.dataset.product;
+      const item = cart.get(name); if (item) item.qty++; else cart.set(name,{qty:1});
+      renderCart(); openCart();
+    }));
+    document.getElementById('openCart').addEventListener('click',openCart);
+    document.getElementById('closeCart').addEventListener('click',closeCart);
+    document.getElementById('cartBackdrop').addEventListener('click',closeCart);
+    document.getElementById('menuToggle').addEventListener('click',() => {
+      const nav = document.getElementById('mainNav'); const isOpen = nav.classList.toggle('open');
+      document.getElementById('menuToggle').setAttribute('aria-expanded',String(isOpen));
+    });
+    document.querySelectorAll('#mainNav a').forEach(a => a.addEventListener('click',() => { document.getElementById('mainNav').classList.remove('open'); document.getElementById('menuToggle').setAttribute('aria-expanded','false'); }));
+    document.addEventListener('keydown',e => { if(e.key === 'Escape') closeCart(); });
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderCart();
+
+    // Doplňte fotografie a skutečné parametry jednotlivých produktů zde.
+    const productDetails = {
+      'Hedvábné halenky': { photos:['assets/kolekce-red.jpg'], material:'Bude doplněno', sizes:'Budou doplněny', care:'Bude doplněno', description:'' },
+      'Noční košilky': { photos:[], material:'Bude doplněno', sizes:'Budou doplněny', care:'Bude doplněno', description:'' },
+      'Hedvábné župany': { photos:['assets/kolekce-black.jpg'], material:'Bude doplněno', sizes:'Budou doplněny', care:'Bude doplněno', description:'' },
+      'Hedvábná pyžama': { photos:[], material:'Bude doplněno', sizes:'Budou doplněny', care:'Bude doplněno', description:'' }
+    };
+    const cards = [...document.querySelectorAll('.product')];
+    const detail = document.createElement('section'); detail.className='product-detail'; detail.id='productDetail'; detail.hidden=true;
+    let activeCard=null;
+    function closeDetail(){ if(activeCard) activeCard.querySelector('.detail-button').setAttribute('aria-expanded','false'); detail.hidden=true; activeCard=null; }
+    function showDetail(card){
+      if(activeCard===card){ closeDetail(); return; }
+      closeDetail(); activeCard=card;
+      const name=card.querySelector('h3').textContent, data=productDetails[name];
+      const columns=getComputedStyle(card.parentElement).gridTemplateColumns.split(' ').length;
+      cards[Math.min(cards.length-1,Math.floor(cards.indexOf(card)/columns)*columns+columns-1)].after(detail);
+      detail.innerHTML='<button type="button" class="detail-button detail-close">Zavřít ×</button><div class="detail-layout"><div class="detail-gallery"><div class="detail-main"></div><div class="detail-thumbs"></div></div><div class="detail-info"><div class="product-type"></div><h3></h3><p></p><dl></dl><div class="price">Cena bude doplněna</div><button type="button" class="add-button">Přidat do košíku</button></div></div>';
+      detail.querySelector('.detail-close').onclick=()=>{closeDetail();card.querySelector('.detail-button').focus();};
+      detail.querySelector('.product-type').textContent=card.querySelector('.product-type').textContent;
+      detail.querySelector('h3').textContent=name;
+      detail.querySelector('p').textContent=data.description||card.querySelector('p').textContent;
+      const dl=detail.querySelector('dl');
+      for(const [label,value] of [['Materiál',data.material],['Velikosti',data.sizes],['Péče o produkt',data.care]]){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;dl.append(dt,dd);}
+      const main=detail.querySelector('.detail-main');
+      if(data.photos.length){ const img=document.createElement('img');img.src=data.photos[0];img.alt=name;main.append(img);data.photos.forEach((src,i)=>{const b=document.createElement('button'), thumb=document.createElement('img');b.type='button';b.setAttribute('aria-label','Zobrazit fotografii '+(i+1));thumb.src=src;thumb.alt='';b.append(thumb);b.onclick=()=>{img.src=src;};detail.querySelector('.detail-thumbs').append(b);}); }
+      else {main.textContent='Fotografie budou doplněny.';}
+      detail.querySelector('.add-button').onclick=()=>card.querySelector('.add-button').click();
+      card.querySelector('.detail-button').setAttribute('aria-expanded','true'); detail.hidden=false;detail.scrollIntoView({block:'nearest',behavior:'smooth'});
+    }
+    cards.forEach(card=>{const b=card.querySelector('.detail-button'), art=card.querySelector('.product-art');b.setAttribute('aria-controls','productDetail');b.onclick=()=>showDetail(card);art.onclick=()=>showDetail(card);});
+  </script>
+</body>
+</html>

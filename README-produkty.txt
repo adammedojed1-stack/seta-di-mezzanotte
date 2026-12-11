@@ -1,0 +1,1 @@
+Úprava produktů: vložte fotografie do složky assets. V index.html vyhledejte productDetails a doplňte cesty do pole photos (oddělené čárkou), description, material, sizes a care. Galerie se vytvoří automaticky. Nejde o administrační rozhraní.
