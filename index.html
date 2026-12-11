@@ -129,6 +129,7 @@
 .detail-info dt { color:var(--gold); margin-top:10px; } .detail-info dd { margin:0; }
 .detail-close { float:right; width:auto; }
 @media(max-width:700px){ .detail-layout { grid-template-columns:1fr; } }
+.language-select{background:var(--ink);color:var(--gold);border:1px solid var(--line);padding:9px 5px;font:inherit;font-size:12px;max-width:125px;} .topbar{gap:12px;flex-wrap:wrap;} @media(max-width:850px){.language-select{order:4;} .topbar{gap:8px;} .wordmark{white-space:normal;} }
 </style>
 </head>
 <body>
@@ -140,7 +141,7 @@
     </nav>
     <button class="cart-button" id="openCart" aria-label="Otevřít košík">Košík <span class="cart-count" id="cartCount">0</span></button>
     <button class="menu-toggle" id="menuToggle" aria-label="Otevřít menu" aria-expanded="false">Menu</button>
-  </header>
+  <select class="language-select" id="languageSelect" aria-label="Jazyk"><option value="cs">Čeština</option><option value="en">English</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="fr">Français</option><option value="sk">Slovenčina</option><option value="es">Español</option><option value="pl">Polski</option></select></header>
 
   <main>
     <section class="hero" id="home" aria-label="Seta di Mezzanotte">
@@ -193,9 +194,9 @@
   </main>
 
   <div class="drawer-backdrop" id="cartBackdrop"></div>
-  <aside class="cart-drawer" id="cartDrawer" aria-label="Carrello" aria-hidden="true">
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Váš nákupní košík" aria-hidden="true">
     <div class="drawer-head"><h2>Váš nákupní košík</h2><button class="close-cart" id="closeCart" aria-label="Zavřít košík">×</button></div>
-    <div class="cart-items" id="cartItems"><div class="empty">Váš nákupní košík è vuoto.</div></div>
+    <div class="cart-items" id="cartItems"><div class="empty">Váš nákupní košík je prázdný.</div></div>
     <div class="drawer-foot">
       <div class="total-line"><span>Celkem</span><strong id="cartTotal">Bude doplněno</strong></div>
       <p class="checkout-note">Katalog se připravuje. Ceny, dopravu a platby aktivujeme po vložení skutečných produktů a napojení platební brány.</p>
@@ -205,7 +206,17 @@
 
   <footer>© <span id="year"></span> Seta di Mezzanotte · Nadčasová elegance</footer>
 
+  <script src="translations.js"></script>
   <script>
+    const languages=['cs','en','de','it','fr','sk','es','pl'];
+    let language='cs';
+    const t = key => translations[key]?.[languages.indexOf(language)] ?? key;
+    const staticNodes=[];
+    const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+    while(walker.nextNode()){const n=walker.currentNode,k=n.nodeValue.trim();if(translations[k] && !n.parentElement.closest('script,select,#cartItems')) staticNodes.push([n,k]);}
+    const attrs=[];
+    document.querySelectorAll('[aria-label],[alt]').forEach(el=>{for(const a of ['aria-label','alt']){const k=el.getAttribute(a);if(translations[k])attrs.push([el,a,k]);}});
+
     const cart = new Map();
     const body = document.body;
     const drawer = document.getElementById('cartDrawer');
@@ -218,22 +229,22 @@
       let count = 0;
       cart.forEach(item => count += item.qty);
       cartCount.textContent = count;
-      if (!cart.size) { cartItems.innerHTML = '<div class="empty">Váš nákupní košík è vuoto.<br>Objevte kolekci e aggiungi i tuoi preferiti.</div>'; total.textContent = 'Bude doplněno'; return; }
+      if (!cart.size) { cartItems.innerHTML = '<div class="empty">'+t('Váš nákupní košík je prázdný.')+'<br>'+t('Objevte kolekci a přidejte své oblíbené kousky.')+'</div>'; total.textContent = t('Bude doplněno'); return; }
       cartItems.innerHTML = '';
       cart.forEach((item, name) => {
         const row = document.createElement('div'); row.className = 'cart-row';
         const info = document.createElement('div');
-        const title = document.createElement('strong'); title.textContent = name;
-        const sub = document.createElement('small'); sub.textContent = 'Cena bude doplněna';
+        const title = document.createElement('strong'); title.textContent = t(name);
+        const sub = document.createElement('small'); sub.textContent = t('Cena bude doplněna');
         info.append(title, sub);
         const controls = document.createElement('div'); controls.className = 'cart-controls';
-        const minus = document.createElement('button'); minus.textContent = '−'; minus.setAttribute('aria-label','Snížit množství'); minus.onclick = () => changeQty(name,-1);
+        const minus = document.createElement('button'); minus.textContent = '−'; minus.setAttribute('aria-label',t('Snížit množství')); minus.onclick = () => changeQty(name,-1);
         const qty = document.createElement('span'); qty.textContent = item.qty;
-        const plus = document.createElement('button'); plus.textContent = '+'; plus.setAttribute('aria-label','Zvýšit množství'); plus.onclick = () => changeQty(name,1);
-        const remove = document.createElement('button'); remove.textContent = 'Odebrat'; remove.className = 'remove'; remove.onclick = () => { cart.delete(name); renderCart(); };
+        const plus = document.createElement('button'); plus.textContent = '+'; plus.setAttribute('aria-label',t('Zvýšit množství')); plus.onclick = () => changeQty(name,1);
+        const remove = document.createElement('button'); remove.textContent = t('Odebrat'); remove.className = 'remove'; remove.onclick = () => { cart.delete(name); renderCart(); };
         controls.append(minus, qty, plus, remove); row.append(info, controls); cartItems.append(row);
       });
-      total.textContent = 'Bude doplněno';
+      total.textContent = t('Bude doplněno');
     }
     function changeQty(name, delta){ const item = cart.get(name); if (!item) return; item.qty += delta; if (item.qty <= 0) cart.delete(name); renderCart(); }
     document.querySelectorAll('.add-button').forEach(button => button.addEventListener('click', () => {
@@ -267,23 +278,42 @@
     function showDetail(card){
       if(activeCard===card){ closeDetail(); return; }
       closeDetail(); activeCard=card;
-      const name=card.querySelector('h3').textContent, data=productDetails[name];
+      const name=card.querySelector('.add-button').dataset.product, data=productDetails[name];
       const columns=getComputedStyle(card.parentElement).gridTemplateColumns.split(' ').length;
       cards[Math.min(cards.length-1,Math.floor(cards.indexOf(card)/columns)*columns+columns-1)].after(detail);
       detail.innerHTML='<button type="button" class="detail-button detail-close">Zavřít ×</button><div class="detail-layout"><div class="detail-gallery"><div class="detail-main"></div><div class="detail-thumbs"></div></div><div class="detail-info"><div class="product-type"></div><h3></h3><p></p><dl></dl><div class="price">Cena bude doplněna</div><button type="button" class="add-button">Přidat do košíku</button></div></div>';
+      detail.querySelector('.detail-close').textContent=t('Zavřít ×'); detail.querySelector('.price').textContent=t('Cena bude doplněna'); detail.querySelector('.add-button').textContent=t('Přidat do košíku');
       detail.querySelector('.detail-close').onclick=()=>{closeDetail();card.querySelector('.detail-button').focus();};
       detail.querySelector('.product-type').textContent=card.querySelector('.product-type').textContent;
-      detail.querySelector('h3').textContent=name;
+      detail.querySelector('h3').textContent=t(name);
       detail.querySelector('p').textContent=data.description||card.querySelector('p').textContent;
       const dl=detail.querySelector('dl');
-      for(const [label,value] of [['Materiál',data.material],['Velikosti',data.sizes],['Péče o produkt',data.care]]){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;dl.append(dt,dd);}
+      for(const [label,value] of [['Materiál',data.material],['Velikosti',data.sizes],['Péče o produkt',data.care]]){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=t(label);dd.textContent=t(value);dl.append(dt,dd);}
       const main=detail.querySelector('.detail-main');
-      if(data.photos.length){ const img=document.createElement('img');img.src=data.photos[0];img.alt=name;main.append(img);data.photos.forEach((src,i)=>{const b=document.createElement('button'), thumb=document.createElement('img');b.type='button';b.setAttribute('aria-label','Zobrazit fotografii '+(i+1));thumb.src=src;thumb.alt='';b.append(thumb);b.onclick=()=>{img.src=src;};detail.querySelector('.detail-thumbs').append(b);}); }
-      else {main.textContent='Fotografie budou doplněny.';}
+      if(data.photos.length){ const img=document.createElement('img');img.src=data.photos[0];img.alt=t(name);main.append(img);data.photos.forEach((src,i)=>{const b=document.createElement('button'), thumb=document.createElement('img');b.type='button';b.setAttribute('aria-label',t('Zobrazit fotografii')+' '+(i+1));thumb.src=src;thumb.alt='';b.append(thumb);b.onclick=()=>{img.src=src;};detail.querySelector('.detail-thumbs').append(b);}); }
+      else {main.textContent=t('Fotografie budou doplněny.');}
       detail.querySelector('.add-button').onclick=()=>card.querySelector('.add-button').click();
       card.querySelector('.detail-button').setAttribute('aria-expanded','true'); detail.hidden=false;detail.scrollIntoView({block:'nearest',behavior:'smooth'});
     }
     cards.forEach(card=>{const b=card.querySelector('.detail-button'), art=card.querySelector('.product-art');b.setAttribute('aria-controls','productDetail');b.onclick=()=>showDetail(card);art.onclick=()=>showDetail(card);});
+      function setLanguage(next){
+      language=languages.includes(next)?next:'cs';
+      document.documentElement.lang=language;
+      document.getElementById('languageSelect').value=language;
+      staticNodes.forEach(([n,k])=>{n.nodeValue=n.nodeValue.replace(n.nodeValue.trim(),t(k));});
+      attrs.forEach(([el,a,k])=>el.setAttribute(a,t(k)));
+      document.title='Seta di Mezzanotte — '+t('Nadčasová elegance');
+      document.querySelector('meta[name="description"]').content=document.title+'. '+t('Objevte kolekci');
+      document.querySelector('.wordmark').setAttribute('aria-label','Seta di Mezzanotte – '+t('Domů'));
+      document.querySelector('footer').lastChild.nodeValue=' Seta di Mezzanotte · '+t('Nadčasová elegance');
+      renderCart();
+      if(activeCard){const card=activeCard;closeDetail();showDetail(card);}
+      try{localStorage.setItem('seta-language',language);}catch(e){}
+    }
+    let saved;try{saved=localStorage.getItem('seta-language');}catch(e){}
+    const preferred=(navigator.languages||[navigator.language]).map(x=>x.split('-')[0]).find(x=>languages.includes(x));
+    setLanguage(saved||preferred||'cs');
+    document.getElementById('languageSelect').addEventListener('change',e=>setLanguage(e.target.value));
   </script>
 </body>
 </html>
