@@ -50,7 +50,7 @@
     .section-heading h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(38px,5vw,54px); font-weight:400; margin:8px 0; }
     .section-heading p { color:var(--muted); font-size:12px; line-height:1.8; }
     .collection { background:linear-gradient(180deg,#100b0a,#17100e 50%,#100b0a); }
-    .products { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:22px; max-width:1320px; margin:auto; }
+    .products { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; max-width:900px; margin:auto; }
     .product { background:#17100f; border:1px solid rgba(222,198,168,.14); min-width:0; }
     .product-art { min-height:285px; display:grid; place-items:center; position:relative; overflow:hidden; background:radial-gradient(ellipse at 50% 35%,rgba(190,157,126,.23),transparent 54%),linear-gradient(145deg,#31211c,#100b0a 70%); }
     .product-art:before { content:""; position:absolute; width:58%; height:78%; border:1px solid rgba(226,202,171,.32); border-radius:48% 48% 12% 12%; transform:rotate(-5deg); box-shadow:0 0 55px rgba(0,0,0,.4),inset 0 0 40px rgba(220,190,155,.08); }
@@ -130,6 +130,7 @@
 .detail-close { float:right; width:auto; }
 @media(max-width:700px){ .detail-layout { grid-template-columns:1fr; } }
 .language-select{background:var(--ink);color:var(--gold);border:1px solid var(--line);padding:9px 5px;font:inherit;font-size:12px;max-width:125px;} .topbar{gap:12px;flex-wrap:wrap;} @media(max-width:850px){.language-select{order:4;} .topbar{gap:8px;} .wordmark{white-space:normal;} }
+.variant-picker { display:block; margin:12px 0; color:var(--gold); font-size:12px; text-align:left; } .variant-picker select { display:block; width:100%; margin-top:6px; padding:10px; background:#17100f; color:var(--cream); border:1px solid var(--line); font:inherit; }
 </style>
 </head>
 <body>
@@ -164,19 +165,11 @@
       <div class="products">
         <article class="product">
           <div class="product-art art-1 product-photo"><img src="assets/kolekce-red.jpg" alt="Červená kolekce"></div>
-          <div class="product-copy"><div class="product-type">Nadčasové kousky</div><h3>Hedvábné halenky</h3><p>Elegantní silueta pro každou příležitost.</p><div class="price">Cena bude doplněna</div><button type="button" class="detail-button" aria-expanded="false">Detail produktu</button><button class="add-button" data-product="Hedvábné halenky">Přidat do košíku</button></div>
-        </article>
-        <article class="product">
-          <div class="product-art art-2" role="img" aria-label="Ukázkový obrázek noční košilky"></div>
-          <div class="product-copy"><div class="product-type">Noční kolekce</div><h3>Noční košilky</h3><p>Jemnost a pohodlí pro chvíle odpočinku.</p><div class="price">Cena bude doplněna</div><button type="button" class="detail-button" aria-expanded="false">Detail produktu</button><button class="add-button" data-product="Noční košilky">Přidat do košíku</button></div>
+          <div class="product-copy"><div class="product-type">Nadčasové kousky</div><h3>Krátký hedvábný župan</h3><p>Elegantní silueta pro každou příležitost.</p><div class="price">Cena bude doplněna</div><button type="button" class="detail-button" aria-expanded="false">Detail produktu</button><button class="add-button" data-product="Krátký hedvábný župan">Přidat do košíku</button></div>
         </article>
         <article class="product">
           <div class="product-art art-3 product-photo"><img src="assets/kolekce-black.jpg" alt="Černá kolekce"></div>
-          <div class="product-copy"><div class="product-type">Domácí pohodlí</div><h3>Hedvábné župany</h3><p>Příjemné pohodlí v sofistikovaném a nadčasovém stylu.</p><div class="price">Cena bude doplněna</div><button type="button" class="detail-button" aria-expanded="false">Detail produktu</button><button class="add-button" data-product="Hedvábné župany">Přidat do košíku</button></div>
-        </article>
-        <article class="product">
-          <div class="product-art art-4" role="img" aria-label="Ukázkový obrázek hedvábného pyžama"></div>
-          <div class="product-copy"><div class="product-type">Odpočinek</div><h3>Hedvábná pyžama</h3><p>Dopřejte si pohodlí a styl.</p><div class="price">Cena bude doplněna</div><button type="button" class="detail-button" aria-expanded="false">Detail produktu</button><button class="add-button" data-product="Hedvábná pyžama">Přidat do košíku</button></div>
+          <div class="product-copy"><div class="product-type">Domácí pohodlí</div><h3>Dlouhý hedvábný župan</h3><p>Příjemné pohodlí v sofistikovaném a nadčasovém stylu.</p><div class="price">Cena bude doplněna</div><button type="button" class="detail-button" aria-expanded="false">Detail produktu</button><button class="add-button" data-product="Dlouhý hedvábný župan">Přidat do košíku</button></div>
         </article>
       </div>
       <p class="note">Fotografie, modely, varianty a ceny jsou zatím pouze ukázkové. Před spuštěním prodeje je nahradíme skutečnými produkty.</p>
@@ -234,8 +227,8 @@
       cart.forEach((item, name) => {
         const row = document.createElement('div'); row.className = 'cart-row';
         const info = document.createElement('div');
-        const title = document.createElement('strong'); title.textContent = t(name);
-        const sub = document.createElement('small'); sub.textContent = t('Cena bude doplněna');
+        const title = document.createElement('strong'); title.textContent = t(item.product);
+        const sub = document.createElement('small'); sub.textContent = t('Barva') + ': ' + t(item.color) + ' · ' + t('Cena bude doplněna');
         info.append(title, sub);
         const controls = document.createElement('div'); controls.className = 'cart-controls';
         const minus = document.createElement('button'); minus.textContent = '−'; minus.setAttribute('aria-label',t('Snížit množství')); minus.onclick = () => changeQty(name,-1);
@@ -248,8 +241,10 @@
     }
     function changeQty(name, delta){ const item = cart.get(name); if (!item) return; item.qty += delta; if (item.qty <= 0) cart.delete(name); renderCart(); }
     document.querySelectorAll('.add-button').forEach(button => button.addEventListener('click', () => {
-      const name = button.dataset.product;
-      const item = cart.get(name); if (item) item.qty++; else cart.set(name,{qty:1});
+      const product = button.dataset.product;
+      const color = button.closest('.product').querySelector('.variant-picker select').value;
+      const name = product + '|' + color;
+      const item = cart.get(name); if (item) item.qty++; else cart.set(name,{qty:1,product,color});
       renderCart(); openCart();
     }));
     document.getElementById('openCart').addEventListener('click',openCart);
@@ -266,14 +261,23 @@
 
     // Doplňte fotografie a skutečné parametry jednotlivých produktů zde.
     const productDetails = {
-      'Hedvábné halenky': { photos:['assets/kolekce-red.jpg'], material:'Bude doplněno', sizes:'Budou doplněny', care:'Bude doplněno', description:'' },
-      'Noční košilky': { photos:[], material:'Bude doplněno', sizes:'Budou doplněny', care:'Bude doplněno', description:'' },
-      'Hedvábné župany': { photos:['assets/kolekce-black.jpg'], material:'Bude doplněno', sizes:'Budou doplněny', care:'Bude doplněno', description:'' },
-      'Hedvábná pyžama': { photos:[], material:'Bude doplněno', sizes:'Budou doplněny', care:'Bude doplněno', description:'' }
+      'Krátký hedvábný župan': { photos:['assets/kolekce-red.jpg'], colors:'Černá a červená', material:'Bude doplněno', sizes:'Budou doplněny', care:'Bude doplněno', description:'' },
+      'Dlouhý hedvábný župan': { photos:['assets/kolekce-black.jpg'], colors:'Černá a červená', material:'Bude doplněno', sizes:'Budou doplněny', care:'Bude doplněno', description:'' },
     };
     const cards = [...document.querySelectorAll('.product')];
+    function makePicker(card, inDetail=false){
+      const label=document.createElement('label'); label.className='variant-picker';
+      const caption=document.createElement('span'); caption.textContent=t('Vyberte barvu');
+      const select=document.createElement('select');
+      for(const color of ['Červená','Černá']){const option=document.createElement('option');option.value=color;option.textContent=t(color);select.append(option);}
+      select.value=card.dataset.color || (card.querySelector('.add-button').dataset.product.startsWith('Krátký')?'Červená':'Černá');
+      card.dataset.color=select.value;
+      select.onchange=()=>{card.dataset.color=select.value;card.querySelector('.variant-picker select').value=select.value;if(activeCard===card){const other=detail.querySelector('.variant-picker select');if(other)other.value=select.value;}};
+      label.append(caption,select); return label;
+    }
     const detail = document.createElement('section'); detail.className='product-detail'; detail.id='productDetail'; detail.hidden=true;
     let activeCard=null;
+    cards.forEach(card=>card.querySelector('.add-button').before(makePicker(card)));
     function closeDetail(){ if(activeCard) activeCard.querySelector('.detail-button').setAttribute('aria-expanded','false'); detail.hidden=true; activeCard=null; }
     function showDetail(card){
       if(activeCard===card){ closeDetail(); return; }
@@ -288,10 +292,11 @@
       detail.querySelector('h3').textContent=t(name);
       detail.querySelector('p').textContent=data.description||card.querySelector('p').textContent;
       const dl=detail.querySelector('dl');
-      for(const [label,value] of [['Materiál',data.material],['Velikosti',data.sizes],['Péče o produkt',data.care]]){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=t(label);dd.textContent=t(value);dl.append(dt,dd);}
+      for(const [label,value] of [...(data.colors ? [['Dostupné barvy',data.colors]] : []),['Materiál',data.material],['Velikosti',data.sizes],['Péče o produkt',data.care]]){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=t(label);dd.textContent=t(value);dl.append(dt,dd);}
       const main=detail.querySelector('.detail-main');
       if(data.photos.length){ const img=document.createElement('img');img.src=data.photos[0];img.alt=t(name);main.append(img);data.photos.forEach((src,i)=>{const b=document.createElement('button'), thumb=document.createElement('img');b.type='button';b.setAttribute('aria-label',t('Zobrazit fotografii')+' '+(i+1));thumb.src=src;thumb.alt='';b.append(thumb);b.onclick=()=>{img.src=src;};detail.querySelector('.detail-thumbs').append(b);}); }
       else {main.textContent=t('Fotografie budou doplněny.');}
+      detail.querySelector('.add-button').before(makePicker(card,true));
       detail.querySelector('.add-button').onclick=()=>card.querySelector('.add-button').click();
       card.querySelector('.detail-button').setAttribute('aria-expanded','true'); detail.hidden=false;detail.scrollIntoView({block:'nearest',behavior:'smooth'});
     }
@@ -306,6 +311,7 @@
       document.querySelector('meta[name="description"]').content=document.title+'. '+t('Objevte kolekci');
       document.querySelector('.wordmark').setAttribute('aria-label','Seta di Mezzanotte – '+t('Domů'));
       document.querySelector('footer').lastChild.nodeValue=' Seta di Mezzanotte · '+t('Nadčasová elegance');
+      cards.forEach(card=>{const picker=card.querySelector('.variant-picker');picker.querySelector('span').textContent=t('Vyberte barvu');for(const option of picker.querySelectorAll('option'))option.textContent=t(option.value);});
       renderCart();
       if(activeCard){const card=activeCard;closeDetail();showDetail(card);}
       try{localStorage.setItem('seta-language',language);}catch(e){}
