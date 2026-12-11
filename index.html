@@ -199,7 +199,7 @@
 
   <footer>© <span id="year"></span> Seta di Mezzanotte · Nadčasová elegance</footer>
 
-  <script src="translations.js"></script>
+  <script src="translations.js?v=20261211-2"></script>
   <script>
     const languages=['cs','en','de','it','fr','sk','es','pl'];
     let language='cs';
@@ -312,6 +312,9 @@
       document.querySelector('.wordmark').setAttribute('aria-label','Seta di Mezzanotte – '+t('Domů'));
       document.querySelector('footer').lastChild.nodeValue=' Seta di Mezzanotte · '+t('Nadčasová elegance');
       cards.forEach(card=>{const picker=card.querySelector('.variant-picker');picker.querySelector('span').textContent=t('Vyberte barvu');for(const option of picker.querySelectorAll('option'))option.textContent=t(option.value);});
+      cards.forEach(card=>{
+        card.querySelector('h3').textContent=t(card.querySelector('.add-button').dataset.product);
+      });
       renderCart();
       if(activeCard){const card=activeCard;closeDetail();showDetail(card);}
       try{localStorage.setItem('seta-language',language);}catch(e){}
